@@ -12,6 +12,12 @@ RSpec.describe Katalyst::Navigation::ItemsController do
     let(:item_params) { { type: Katalyst::Navigation::Link.name } }
 
     it { is_expected.to be_successful }
+
+    context "with an unsupported format" do
+      let(:action) { get katalyst_navigation.new_menu_item_path(menu, format: :json) }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
   end
 
   describe "POST /admin/navigations/:slug/links/" do
@@ -26,6 +32,12 @@ RSpec.describe Katalyst::Navigation::ItemsController do
 
     it { expect { action }.to change(Katalyst::Navigation::Link, :count).by(1) }
 
+    context "with an html request" do
+      let(:action) { post katalyst_navigation.menu_items_path(menu), params: { item: link_params } }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
+
     context "with invalid params" do
       let(:link_params) { { title: "" }.merge(type: Katalyst::Navigation::Link.name) }
 
@@ -39,6 +51,12 @@ RSpec.describe Katalyst::Navigation::ItemsController do
     let(:link) { create(:katalyst_navigation_link, menu:) }
 
     it { is_expected.to be_successful }
+
+    context "with an unsupported format" do
+      let(:action) { get katalyst_navigation.edit_menu_item_path(menu, link, format: :json) }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
   end
 
   describe "PATCH /admin/navigations/:slug/links/:id" do
@@ -59,6 +77,12 @@ RSpec.describe Katalyst::Navigation::ItemsController do
     it "sets title in the new link version" do
       action
       expect(Katalyst::Navigation::Link.last.title).to eq("A new level")
+    end
+
+    context "with an html request" do
+      let(:action) { patch katalyst_navigation.menu_item_path(menu, link), params: { item: link_params } }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
     end
 
     context "with invalid params" do

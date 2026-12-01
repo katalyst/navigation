@@ -8,28 +8,36 @@ module Katalyst
       def index
         collection = Katalyst::Tables::Collection::Base.new(sorting: :title).with_params(params).apply(Menu.all)
 
-        render locals: { collection: }
+        respond_to do |format|
+          format.html { render locals: { collection: } }
+        end
       end
 
       def show
         menu   = Menu.find(params.expect(:id))
         editor = Katalyst::Navigation::EditorComponent.new(menu:)
 
-        render locals: { menu:, editor: }
+        respond_to do |format|
+          format.html { render locals: { menu:, editor: } }
+        end
       end
 
       def new
         menu   = Menu.new
         editor = Katalyst::Navigation::EditorComponent.new(menu:)
 
-        render locals: { menu:, editor: }
+        respond_to do |format|
+          format.html { render locals: { menu:, editor: } }
+        end
       end
 
       def edit
         menu   = Menu.find(params.expect(:id))
         editor = Katalyst::Navigation::EditorComponent.new(menu:)
 
-        render locals: { menu:, editor: }
+        respond_to do |format|
+          format.html { render locals: { menu:, editor: } }
+        end
       end
 
       def create
@@ -41,7 +49,9 @@ module Katalyst
           @menu.save!
           redirect_to @menu, status: :see_other
         else
-          render :new, locals: { menu: @menu, editor: }, status: :unprocessable_content
+          respond_to do |format|
+            format.html { render :new, locals: { menu: @menu, editor: }, status: :unprocessable_content }
+          end
         end
       end
 

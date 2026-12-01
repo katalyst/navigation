@@ -16,12 +16,24 @@ RSpec.describe Katalyst::Navigation::MenusController do
     let(:action) { get katalyst_navigation.menus_path }
 
     it { is_expected.to be_successful }
+
+    context "with an unsupported format" do
+      let(:action) { get katalyst_navigation.menus_path(format: :json) }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
   end
 
   describe "GET /navigation/menus/new" do
     let(:action) { get katalyst_navigation.new_menu_path }
 
     it { is_expected.to be_successful }
+
+    context "with an unsupported format" do
+      let(:action) { get katalyst_navigation.new_menu_path(format: :json) }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
   end
 
   describe "POST /navigation/menus" do
@@ -43,6 +55,12 @@ RSpec.describe Katalyst::Navigation::MenusController do
       it { is_expected.to be_unprocessable }
       it { expect { action }.not_to change(Katalyst::Navigation::Menu, :count) }
     end
+
+    context "with invalid params and an unsupported format" do
+      let(:action) { post katalyst_navigation.menus_path(format: :json), params: { menu: { title: "" } } }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
   end
 
   describe "GET /navigation/menus/:id" do
@@ -50,6 +68,12 @@ RSpec.describe Katalyst::Navigation::MenusController do
     let(:menu) { create(:katalyst_navigation_menu) }
 
     it { is_expected.to be_successful }
+
+    context "with an unsupported format" do
+      let(:action) { get katalyst_navigation.menu_path(menu, format: :json) }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
   end
 
   describe "GET /navigation/menus/:id/edit" do
@@ -57,6 +81,12 @@ RSpec.describe Katalyst::Navigation::MenusController do
     let(:menu) { create(:katalyst_navigation_menu) }
 
     it { is_expected.to be_successful }
+
+    context "with an unsupported format" do
+      let(:action) { get katalyst_navigation.edit_menu_path(menu, format: :json) }
+
+      it { is_expected.to have_http_status(:not_acceptable) }
+    end
   end
 
   describe "PATCH /navigation/menus/:id" do
